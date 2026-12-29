@@ -1,0 +1,78 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?set ORACLE_PASSWORD}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    ports: ["127.0.0.1:1521:1521"]
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./infra/init.sh:/container-entrypoint-initdb.d/01-payflow.sh:ro
+    healthcheck:
+      test: ["CMD","healthcheck.sh"]
+      interval: 10s
+      timeout: 8s
+      retries: 60
+  app:
+    build: .
+    restart: on-failure:5
+    depends_on:
+      oracle:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      DB_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+      INTEGRATIONS: ${INTEGRATIONS:-false}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      SPRING_DATA_REDIS_HOST: redis
+      PF_MQ: ${PF_MQ:-false}
+      MQ_HOST: mq
+      MQ_PASSWORD: ${MQ_PASSWORD:-}
+      WEBHOOK_URL: ${WEBHOOK_URL:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      PF_SFTP: ${PF_SFTP:-false}
+      SFTP_HOST: sftp
+      SFTP_USER: bank
+      SFTP_PASSWORD: ${SFTP_PASSWORD:-}
+      SFTP_KNOWN_HOSTS: /etc/payflow/known_hosts
+    volumes:
+      - ./infra:/etc/payflow:ro
+  redis:
+    profiles: [events]
+    image: redis:7-alpine
+  kafka:
+    profiles: [events]
+    image: apache/kafka:3.9.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    volumes:
+      - kafka-data:/tmp/kraft-combined-logs
+  mq:
+    profiles: [mq]
+    image: icr.io/ibm-messaging/mq:9.4.2.0-r1
+    environment:
+      LICENSE: ${MQ_LICENSE:-}
+      MQ_QMGR_NAME: QM1
+      MQ_APP_PASSWORD: ${MQ_PASSWORD:-}
+  sftp:
+    profiles: [files]
+    image: atmoz/sftp:alpine
+    command: "bank:${SFTP_PASSWORD:-}:1001::inbox"
+    ports: ["127.0.0.1:2222:22"]
+volumes:
+  oracle-data:
+  kafka-data:

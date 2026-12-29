@@ -1,0 +1,13 @@
+target/
+.env*
+!.env.example
+.idea/
+*.iml
+*.log
+.vscode/
+*.pem
+infra/known_hosts
+*.bundle
+.attach_pid*
+*.mv.db
+*.trace.db

@@ -1,0 +1,17 @@
+Platform login 200
+Create bank 200
+Bank login 200
+Add customer 200
+Open customer account 200
+Add merchant 200
+Open merchant account 200
+Fund customer 200
+Transfer 200
+Replay same key 200
+Partial refund 200
+Accounts 200
+Ledger 200
+Transactions 200
+Dashboard 200
+Audit 200
+Notifications 200

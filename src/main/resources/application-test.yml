@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:pf;MODE=Oracle;DB_CLOSE_DELAY=-1
+    password: ""
+    hikari.connection-init-sql: SELECT 1 FROM DUAL
+pf:
+  jobs: false
+  secret: ${random.uuid}${random.uuid}
+  bootstrap: ${random.uuid}

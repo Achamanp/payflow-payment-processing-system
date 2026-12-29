@@ -1,0 +1,7 @@
+2026-12-28T19:06:17.195Z  INFO 220 --- [payflow-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 21 migrations to schema "PUBLIC", now at version v21 (execution time 00:00.083s)
+2026-12-28T19:06:22.628Z  INFO 220 --- [payflow-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18096 (http) with context path '/'
+2026-12-28T19:06:22.647Z  INFO 220 --- [payflow-service] [           main] com.payflow.PayflowApplication           : Started PayflowApplication in 8.766 seconds (process running for 9.167)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.84 s -- in com.payflow.FlowTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.096 s -- in com.payflow.LedgerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
