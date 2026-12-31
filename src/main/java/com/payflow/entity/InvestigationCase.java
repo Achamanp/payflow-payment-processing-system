@@ -6,25 +6,29 @@ import lombok.*;
 import org.springframework.data.domain.Persistable;
 
 @Entity
-@Table(name = "PF_CASE")
+@Table(name = "pf_case")
 @IdClass(BankKey.class)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class InvestigationCase implements Persistable<BankKey> {
   @Id
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   @Column(name = "TENANT_ID")
   public Long tenantId;
 
   @Id
-  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pfInvestigationCase")
-  @SequenceGenerator(name = "pfInvestigationCase", sequenceName = "PF_SEQ", allocationSize = 1)
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "pfInvestigationCase")
+  @TableGenerator(
+      name = "pfInvestigationCase",
+      table = "pf_id_generator",
+      pkColumnName = "segment",
+      valueColumnName = "next_val",
+      pkColumnValue = "shared",
+      initialValue = 10001,
+      allocationSize = 1)
   @Column(name = "ID")
   public Long id;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   @Column(name = "ALERT_ID")
   public Long alertId;
 

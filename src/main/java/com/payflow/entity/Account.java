@@ -8,32 +8,35 @@ import lombok.*;
 import org.springframework.data.domain.Persistable;
 
 @Entity
-@Table(name = "PF_ACCOUNT")
+@Table(name = "pf_account")
 @IdClass(BankKey.class)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class Account implements Persistable<BankKey> {
   @Id
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   @Column(name = "TENANT_ID")
   public Long tenantId;
 
   @Id
-  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pfAccount")
-  @SequenceGenerator(name = "pfAccount", sequenceName = "PF_SEQ", allocationSize = 1)
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "pfAccount")
+  @TableGenerator(
+      name = "pfAccount",
+      table = "pf_id_generator",
+      pkColumnName = "segment",
+      valueColumnName = "next_val",
+      pkColumnValue = "shared",
+      initialValue = 10001,
+      allocationSize = 1)
   @Column(name = "ID")
   public Long id;
 
   @Column(name = "ACCOUNT_NO")
   public String accountNo;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   @Column(name = "CUSTOMER_ID")
   public Long customerId;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   @Column(name = "MERCHANT_ID")
   public Long merchantId;
 
@@ -51,10 +54,9 @@ public class Account implements Persistable<BankKey> {
   @Column(name = "STATUS")
   public String status;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   @Version
   @Builder.Default
-  @Column(name = "VERSION", columnDefinition = "numeric(19,0)")
+  @Column(name = "VERSION")
   public Long version = 0L;
 
   @Builder.Default

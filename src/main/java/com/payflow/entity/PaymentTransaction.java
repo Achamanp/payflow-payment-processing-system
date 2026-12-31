@@ -7,32 +7,33 @@ import lombok.*;
 import org.springframework.data.domain.Persistable;
 
 @Entity
-@Table(name = "PF_TRANSACTION")
+@Table(name = "pf_transaction")
 @IdClass(BankKey.class)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class PaymentTransaction implements Persistable<BankKey> {
   @Id
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long tenantId;
 
   @Id
-  @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pfPaymentTransaction")
-  @SequenceGenerator(name = "pfPaymentTransaction", sequenceName = "PF_SEQ", allocationSize = 1)
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
+  @GeneratedValue(strategy = GenerationType.TABLE, generator = "pfPaymentTransaction")
+  @TableGenerator(
+      name = "pfPaymentTransaction",
+      table = "pf_id_generator",
+      pkColumnName = "segment",
+      valueColumnName = "next_val",
+      pkColumnValue = "shared",
+      initialValue = 10001,
+      allocationSize = 1)
   public Long id;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long sourceId;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long destId;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long maker;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long checkerId;
 
   public String kind;
@@ -47,10 +48,8 @@ public class PaymentTransaction implements Persistable<BankKey> {
   public String status;
   public String description;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long createdMs;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long postedMs;
 
   @Transient @Builder.Default private boolean fresh = true;

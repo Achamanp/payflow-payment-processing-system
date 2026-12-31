@@ -6,7 +6,7 @@ import lombok.*;
 import org.springframework.data.domain.Persistable;
 
 @Entity
-@Table(name = "PF_PERMISSION")
+@Table(name = "pf_permission")
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor

@@ -5,23 +5,18 @@ import java.math.BigDecimal;
 
 @Entity
 @org.hibernate.annotations.Immutable
-@Table(name = "PF_TRANSACTION")
+@Table(name = "pf_transaction")
 public class TransactionView {
   @Id
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long id;
 
   @org.hibernate.annotations.TenantId
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long tenantId;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long sourceId;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long destId;
 
-  @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.NUMERIC)
   public Long createdMs;
 
   public String status, kind, description;
